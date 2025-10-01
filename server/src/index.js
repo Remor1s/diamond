@@ -3,11 +3,12 @@ import cors from 'cors'
 import dotenv from 'dotenv'
 import { seedIfEmpty, getProducts as dbGetProducts, createProduct, updateProduct, deleteProduct, replaceAllProducts } from './db.js'
 
+// Загружаем переменные окружения ДО их использования
+dotenv.config()
+
 console.log('🔧 Initializing server with YooKassa...');
 console.log('Shop ID:', process.env.YK_SHOP_ID ? '✓ Set' : '✗ Missing');
-console.log('Secret Key:', process.env.YK_SECRET_KEY ? '✓ Set' : '✗ Missing');
-
-dotenv.config()
+console.log('Secret Key:', process.env.YK_SECRET_KEY ? '✓ Set' : '✗ Missing')
 
 const app = express()
 app.use(express.json())
